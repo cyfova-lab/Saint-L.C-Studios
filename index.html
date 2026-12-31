@@ -9,15 +9,14 @@
   <style>
     :root {
       --bg-base: #07080b;
-      --bg-surface: rgba(16, 19, 27, 0.88);
-      --bg-card: #11151f;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --accent-blue: #1e40af;
-      --accent-glow: #3b82f6;
-      --accent-crimson: #dc2626;
-      --accent-gold: #d4af37;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
+      --bg-surface: rgba(15, 18, 26, 0.9);
+      --border: rgba(255, 255, 255, 0.09);
+      --blue: #1e40af;
+      --glow: #3b82f6;
+      --gold: #d4af37;
+      --crimson: #dc2626;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
       --wallpaper: radial-gradient(circle at top right, #0f172a, #07080b 65%);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,96 +25,80 @@
       background: var(--wallpaper);
       background-size: cover;
       background-attachment: fixed;
-      color: var(--text-main);
+      color: var(--text);
       min-height: 100vh;
-      padding-bottom: 90px;
+      padding-bottom: 88px;
     }
     h1, h2, h3, .brand-font { font-family: 'Cinzel', serif; letter-spacing: 0.04em; }
-    /* Top Header */
+
     header {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(7, 8, 11, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 14px 24px;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      background: rgba(7, 8, 11, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 22px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
     }
     .brand-wrap { display: flex; align-items: center; gap: 12px; cursor: pointer; }
     .brand-logo {
-      width: 44px; height: 44px; border-radius: 10px;
-      background: #000; border: 1px solid var(--accent-glow);
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden; font-family: 'Cinzel', serif; font-weight: 800; color: #fff; font-size: 15px;
+      width: 44px; height: 44px; border-radius: 10px; background: #000;
+      border: 1px solid var(--glow); display: flex; align-items: center; justify-content: center;
+      overflow: hidden; font-family: 'Cinzel', serif; font-weight: 800; color: #fff;
     }
     .brand-logo img { width: 100%; height: 100%; object-fit: contain; }
-    .brand-title { font-size: 1.2rem; font-weight: 800; color: #fff; }
-    .brand-sub { font-size: 0.7rem; color: var(--accent-glow); text-transform: uppercase; letter-spacing: 0.15em; }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .brand-title { font-size: 1.15rem; font-weight: 800; color: #fff; }
+    .brand-sub { font-size: 0.68rem; color: var(--glow); text-transform: uppercase; letter-spacing: 0.14em; }
+
+    nav {
+      display: flex; gap: 6px; overflow-x: auto; padding: 10px 22px;
+      background: rgba(11, 14, 21, 0.96); border-bottom: 1px solid var(--border);
+    }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 7px 13px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: 0.18s;
+    }
+    .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .nav-btn.active { background: var(--blue); color: #fff; border-color: var(--glow); }
+    .nav-btn.owner-tab { border-color: rgba(212, 175, 55, 0.5); color: var(--gold); display: none; }
+    .nav-btn.owner-tab.unlocked { display: inline-block; }
+
+    main { max-width: 1240px; margin: 0 auto; padding: 24px 18px; }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 18px; }
+    .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .section-title { font-size: 1.4rem; color: #fff; }
+
     .badge-vip {
       background: linear-gradient(135deg, #d4af37, #92400e);
-      color: #000; font-weight: 700; font-size: 0.72rem;
-      padding: 4px 10px; border-radius: 99px; text-transform: uppercase;
+      color: #000; font-weight: 700; font-size: 0.7rem; padding: 3px 9px; border-radius: 99px;
     }
-    /* Navigation Bar */
-    nav {
-      display: flex; gap: 6px; overflow-x: auto; padding: 10px 24px;
-      background: rgba(12, 15, 22, 0.95);
-      border-bottom: 1px solid var(--border-subtle);
-      scrollbar-width: none;
-    }
-    nav::-webkit-scrollbar { display: none; }
-    .nav-btn {
-      background: transparent; border: 1px solid transparent; color: var(--text-muted);
-      padding: 8px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
-      cursor: pointer; white-space: nowrap; transition: 0.2s;
-    }
-    .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
-    .nav-btn.active {
-      background: var(--accent-blue); color: #fff;
-      border-color: var(--accent-glow); box-shadow: 0 0 15px rgba(59,130,246,0.35);
-    }
-    .nav-btn.owner-tab { border-color: rgba(212, 175, 55, 0.4); color: var(--accent-gold); display: none; }
-    .nav-btn.owner-tab.unlocked { display: inline-block; }
-    /* Layout & Cards */
-    main { max-width: 1280px; margin: 0 auto; padding: 28px 20px; }
-    .tab-section { display: none; animation: fadeIn 0.25s ease; }
-    .tab-section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .card {
-      background: var(--bg-surface); border: 1px solid var(--border-subtle);
-      border-radius: 14px; padding: 20px; backdrop-filter: blur(10px);
-    }
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
-    .section-title { font-size: 1.5rem; color: #fff; }
-    /* Buttons & Inputs */
     .btn {
-      background: var(--accent-blue); color: #fff; border: none;
-      padding: 9px 16px; border-radius: 8px; font-size: 0.84rem; font-weight: 600;
-      cursor: pointer; transition: 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      background: var(--blue); color: #fff; border: none; padding: 8px 15px; border-radius: 8px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn:hover { background: #2563eb; }
-    .btn-outline { background: transparent; border: 1px solid var(--border-subtle); color: var(--text-main); }
-    .btn-outline:hover { border-color: var(--accent-glow); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--glow); }
     .btn-gold { background: linear-gradient(135deg, #d4af37, #b45309); color: #000; }
     .btn-amazon { background: #ff9900; color: #111; font-weight: 700; }
     .btn-cashapp { background: #00d632; color: #000; font-weight: 700; }
+
     input, select, textarea {
-      width: 100%; background: #090b10; border: 1px solid var(--border-subtle);
-      color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 12px;
-      font-family: inherit;
+      width: 100%; background: #090b10; border: 1px solid var(--border);
+      color: #fff; padding: 9px 12px; border-radius: 8px; font-size: 0.86rem; margin-bottom: 10px; font-family: inherit;
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-glow); }
-    /* Persistent MP3 Bar */
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+
     .music-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
-      background: rgba(9, 11, 16, 0.96); border-top: 1px solid var(--border-subtle);
-      padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      background: rgba(8, 10, 15, 0.97); border-top: 1px solid var(--border);
+      padding: 10px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
     }
-    .track-info { display: flex; align-items: center; gap: 10px; min-width: 180px; }
-    .track-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-glow); }
-    audio { height: 34px; max-width: 420px; width: 100%; }
+    audio { height: 34px; max-width: 400px; width: 100%; }
   </style>
 </head>
 <body>
@@ -127,38 +110,40 @@
         <div class="brand-sub">Manga • Noir Relics • Original Entertainment</div>
       </div>
     </div>
-    <div class="header-actions">
-      <span id="userStatusBadge" style="font-size:0.82rem; color:var(--text-muted);">Guest Reader</span>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span id="userStatusBadge" style="font-size:0.82rem; color:var(--muted);">Guest Reader</span>
       <button class="btn btn-outline" onclick="switchTab('account')">Account / Login</button>
     </div>
   </header>
+
   <nav id="mainNav">
     <button class="nav-btn active" data-tab="manga" onclick="switchTab('manga')">Manga / Noir Relics</button>
     <button class="nav-btn" data-tab="motm" onclick="switchTab('motm')">Manga of the Month</button>
     <button class="nav-btn" data-tab="upload" onclick="switchTab('upload')">Upload Manga</button>
-    <button class="nav-btn" data-tab="maow" onclick="switchTab('maow')">Maow AI & Debates</button>
-    <button class="nav-btn" data-tab="news" onclick="switchTab('news')">Japan/US News & Trivia</button>
-    <button class="nav-btn" data-tab="community" onclick="switchTab('community')">Chat, DMs & Board</button>
+    <button class="nav-btn" data-tab="maow" onclick="switchTab('maow')">Maow AI &amp; Debates</button>
+    <button class="nav-btn" data-tab="news" onclick="switchTab('news')">Japan/US News &amp; Trivia</button>
+    <button class="nav-btn" data-tab="community" onclick="switchTab('community')">Chat, DMs &amp; Board</button>
     <button class="nav-btn" data-tab="music" onclick="switchTab('music')">MP3 Studio</button>
     <button class="nav-btn" data-tab="merch" onclick="switchTab('merch')">Merch Shop</button>
-    <button class="nav-btn" data-tab="invest" onclick="switchTab('invest')">Invest & Founders</button>
+    <button class="nav-btn" data-tab="invest" onclick="switchTab('invest')">Invest &amp; Founders</button>
     <button class="nav-btn" data-tab="wallet" onclick="switchTab('wallet')">Creator Wallet</button>
-    <button class="nav-btn" data-tab="about" onclick="switchTab('about')">About & Cast/Crew</button>
-    <button class="nav-btn" data-tab="contact" onclick="switchTab('contact')">Join Team & Contact</button>
+    <button class="nav-btn" data-tab="about" onclick="switchTab('about')">About &amp; Cast/Crew</button>
+    <button class="nav-btn" data-tab="contact" onclick="switchTab('contact')">Join Team &amp; Contact</button>
     <button class="nav-btn owner-tab" id="ownerNavBtn" data-tab="owner" onclick="switchTab('owner')">★ Studio CMS (Owner)</button>
   </nav>
+
   <main>
     <!-- 1. MANGA / NOIR RELICS -->
     <section id="tab-manga" class="tab-section active">
       <div class="section-header">
         <div>
           <h1 class="section-title">Manga / Noir Relics</h1>
-          <p style="color:var(--text-muted); font-size:0.88rem;">Official Saint L.C. Originals & Independent Community Relics</p>
+          <p style="color:var(--muted); font-size:0.86rem;">Official Saint L.C. Originals &amp; Independent Community Relics</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn" id="filterAllBtn" onclick="filterCatalog('ALL')">All Series</button>
-          <button class="btn btn-outline" id="filterOrigBtn" onclick="filterCatalog('ORIGINAL')">Saint L.C. Originals</button>
-          <button class="btn btn-outline" id="filterIndieBtn" onclick="filterCatalog('INDIE')">Indie Tab</button>
+          <button class="btn" onclick="filterCatalog('ALL')">All Series</button>
+          <button class="btn btn-outline" onclick="filterCatalog('ORIGINAL')">Saint L.C. Originals</button>
+          <button class="btn btn-outline" onclick="filterCatalog('INDIE')">Indie Tab</button>
           <select id="genreFilterSelect" onchange="renderCatalog()" style="width:auto; margin:0;">
             <option value="ALL">All Genres</option>
             <option value="Seinen">Seinen</option>
@@ -169,23 +154,23 @@
           </select>
         </div>
       </div>
-      <!-- Rotating Leaderboard -->
-      <div class="card" style="margin-bottom:24px; border-color:rgba(59,130,246,0.35);">
+
+      <div class="card" style="margin-bottom:20px; border-color:rgba(59,130,246,0.35);">
         <div class="section-header" style="margin-bottom:10px;">
-          <h3 style="font-size:1.05rem;">🏆 Rotating Studio Leaderboard — <span id="leaderboardPeriod" style="color:var(--accent-glow);">Weekly Top</span></h3>
+          <h3 style="font-size:1rem;">🏆 Rotating Studio Leaderboard — <span id="leaderboardPeriod" style="color:var(--glow);">Weekly Top</span></h3>
           <button class="btn btn-outline" style="padding:5px 10px; font-size:0.75rem;" onclick="rotateLeaderboard()">Rotate Ranking</button>
         </div>
         <div id="leaderboardList" class="grid-3"></div>
       </div>
-      <!-- Manga Grid -->
+
       <div id="mangaCatalogGrid" class="grid-3"></div>
-      <!-- Manga Detail & Multi-Mode Reader Modal/Panel -->
-      <div id="readerPanel" class="card" style="display:none; margin-top:24px; border-color:var(--accent-glow);">
+
+      <div id="readerPanel" class="card" style="display:none; margin-top:22px; border-color:var(--glow);">
         <div class="section-header">
           <div>
             <span id="readerBadge" class="badge-vip">ORIGINAL</span>
             <h2 id="readerTitle" style="margin-top:6px;">Series Title</h2>
-            <p id="readerMeta" style="color:var(--text-muted); font-size:0.84rem;"></p>
+            <p id="readerMeta" style="color:var(--muted); font-size:0.84rem;"></p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <a id="readerAmazonBtn" href="#" target="_blank" class="btn btn-amazon">Buy Print on Amazon</a>
@@ -195,305 +180,5 @@
             <button class="btn btn-outline" onclick="closeReader()">Close Reader</button>
           </div>
         </div>
-        <div class="card" style="background:#090b10; margin-bottom:16px;">
-          <strong style="color:var(--accent-glow); font-size:0.85rem;">🤖 Maow AI Style Comparison:</strong>
-          <p id="readerAiComp" style="font-size:0.88rem; margin-top:4px; color:#d1d5db;"></p>
-        </div>
-        <div id="readerCanvas" style="background:#000; padding:20px; border-radius:10px; text-align:center;"></div>
-      </div>
-    </section>
-    <!-- 2. MANGA OF THE MONTH -->
-    <section id="tab-motm" class="tab-section">
-      <div class="section-header"><h1 class="section-title">Manga of the Month</h1></div>
-      <div id="motmSpotlight" class="card" style="border-color:var(--accent-gold);"></div>
-    </section>
-    <!-- 3. EASY CREATOR UPLOAD PORTAL -->
-    <section id="tab-upload" class="tab-section">
-      <div class="section-header">
-        <div>
-          <h1 class="section-title">Upload Manga</h1>
-          <p style="color:var(--text-muted); font-size:0.86rem;">Greenlit creators publish directly to <strong>Originals</strong> &amp; studio socials. Open uploads go straight to the <strong>Indie Tab</strong>.</p>
-        </div>
-      </div>
-      <div class="card" style="max-width:680px;">
-        <label>Series Title</label>
-        <input type="text" id="upTitle" placeholder="e.g., MorKira" />
-        <label>Genre</label>
-        <select id="upGenre">
-          <option value="Seinen">Seinen</option>
-          <option value="Horror">Horror</option>
-          <option value="Dark Fantasy">Dark Fantasy</option>
-          <option value="Cyber-Noir">Cyber-Noir</option>
-          <option value="Action">Action</option>
-        </select>
-        <label>Cover Image URL (or select local image file)</label>
-        <input type="text" id="upCoverUrl" placeholder="Paste image link or upload below..." />
-        <input type="file" id="upCoverFile" accept="image/*" />
-        <label>Upload Schedule</label>
-        <select id="upSchedule">
-          <option value="Weekly">Weekly</option>
-          <option value="Bi-Monthly">Bi-Monthly</option>
-          <option value="Monthly">Monthly</option>
-          <option value="One-Shot">One-Shot</option>
-        </select>
-        <label>Amazon Print Link (Optional)</label>
-        <input type="text" id="upAmazon" placeholder="https://amazon.com..." />
-        <div class="grid-2">
-          <div>
-            <label>Paywall Option</label>
-            <select id="upPaywall">
-              <option value="Free">Free to Read</option>
-              <option value="$1.99 Unlock">$1.99 Chapter Paywall (Cash App Payout)</option>
-              <option value="$4.99 Volume">$4.99 Full Volume Paywall</option>
-            </select>
-          </div>
-          <div>
-            <label>Collab Option</label>
-            <select id="upCollab">
-              <option value="Open for Artists / VAs">Open for Collabs (Artists / VAs)</option>
-              <option value="Closed / Solo Team">Closed / Solo Team</option>
-            </select>
-          </div>
-        </div>
-        <label>Synopsis / Notes</label>
-        <textarea id="upDesc" rows="3" placeholder="Brief summary of your series..."></textarea>
-        <button class="btn" onclick="submitMangaUpload()">Publish Manga</button>
-      </div>
-    </section>
-    <!-- 4. MAOW AI & INDIE SPOTLIGHT -->
-    <section id="tab-maow" class="tab-section">
-      <div class="grid-2">
-        <div class="card">
-          <div class="section-header">
-            <h2 class="section-title">🐱 Maow — Anime AI &amp; Reddit Debates</h2>
-            <button class="btn btn-outline" style="font-size:0.75rem;" onclick="pullRedditDebate()">Pull Hot Reddit Debate</button>
-          </div>
-          <div id="maowChatBox" style="height:320px; overflow-y:auto; background:#090b10; border-radius:10px; padding:14px; margin-bottom:12px; border:1px solid var(--border-subtle);"></div>
-          <div style="display:flex; gap:8px;">
-            <input type="text" id="maowInput" placeholder="Debate anime, power scaling, or ask Maow..." style="margin:0;" onkeypress="if(event.key==='Enter') sendMaowChat()" />
-            <button class="btn" onclick="sendMaowChat()">Send</button>
-          </div>
-        </div>
-        <div class="card">
-          <h2 class="section-title" style="margin-bottom:12px;">✨ Maow's New Indie Manga Spotlight</h2>
-          <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:14px;">Fresh independent uploads recommended by Maow for readers to discover:</p>
-          <div id="maowIndiePicks"></div>
-        </div>
-      </div>
-    </section>
-    <!-- 5. JAPAN/US ANIME NEWS & DAILY TRIVIA -->
-    <section id="tab-news" class="tab-section">
-      <div class="grid-2">
-        <div class="card">
-          <div class="section-header">
-            <h2 class="section-title">🇯🇵🇺🇸 Live Japan &amp; US Anime News</h2>
-            <button class="btn btn-outline" style="font-size:0.75rem;" onclick="refreshAnimeNews()">Refresh Wire</button>
-          </div>
-          <div id="animeNewsFeed"></div>
-        </div>
-        <div class="card">
-          <h2 class="section-title" style="margin-bottom:12px;">🎯 Daily Cool Anime Trivia</h2>
-          <div id="triviaBox" style="background:#090b10; padding:18px; border-radius:10px; border:1px solid var(--border-subtle);"></div>
-        </div>
-      </div>
-    </section>
-    <!-- 6. LIVE USER CHAT, DIRECT MESSAGES & MESSAGE BOARD -->
-    <section id="tab-community" class="tab-section">
-      <div class="grid-3">
-        <!-- Live Chatbox -->
-        <div class="card">
-          <h3 style="margin-bottom:10px;">💬 Live User Chatbox</h3>
-          <div id="liveChatFeed" style="height:260px; overflow-y:auto; background:#090b10; padding:10px; border-radius:8px; margin-bottom:10px; font-size:0.85rem;"></div>
-          <div style="display:flex; gap:6px;">
-            <input type="text" id="liveChatInput" placeholder="Say something to the room..." style="margin:0;" />
-            <button class="btn" onclick="postLiveChat()">Send</button>
-          </div>
-        </div>
-        <!-- Direct Messaging -->
-        <div class="card">
-          <h3 style="margin-bottom:10px;">✉️ Direct Messages (DMs)</h3>
-          <input type="text" id="dmRecipient" placeholder="Recipient username (e.g., vosscent)" />
-          <div id="dmFeed" style="height:205px; overflow-y:auto; background:#090b10; padding:10px; border-radius:8px; margin-bottom:10px; font-size:0.85rem;"></div>
-          <div style="display:flex; gap:6px;">
-            <input type="text" id="dmInput" placeholder="Write private message..." style="margin:0;" />
-            <button class="btn" onclick="sendDM()">DM</button>
-          </div>
-        </div>
-        <!-- Message Board & Open Updates -->
-        <div class="card">
-          <h3 style="margin-bottom:10px;">📌 Open Community Board</h3>
-          <input type="text" id="boardTitle" placeholder="Post title or update..." />
-          <textarea id="boardBody" rows="2" placeholder="Write your community post..."></textarea>
-          <button class="btn" onclick="postBoard()">Post to Board</button>
-          <div id="boardFeed" style="margin-top:12px; max-height:175px; overflow-y:auto; font-size:0.84rem;"></div>
-        </div>
-      </div>
-    </section>
-    <!-- 7. MP3 STUDIO -->
-    <section id="tab-music" class="tab-section">
-      <div class="section-header"><h1 class="section-title">🎧 Studio Soundtrack &amp; MP3 Upload</h1></div>
-      <div class="grid-2">
-        <div class="card">
-          <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:12px;">Upload MP3 tracks to listen while reading manga across the site.</p>
-          <input type="text" id="trackNameInput" placeholder="Track Title (e.g., Blue Fire Theme)" />
-          <input type="file" id="trackFileInput" accept="audio/*" />
-          <button class="btn" onclick="uploadTrack()">Add Track to Player</button>
-        </div>
-        <div class="card">
-          <h3 style="margin-bottom:10px;">Playlist Queue</h3>
-          <div id="playlistContainer"></div>
-        </div>
-      </div>
-    </section>
-    <!-- 8. MERCH SHOP -->
-    <section id="tab-merch" class="tab-section">
-      <div class="section-header">
-        <div>
-          <h1 class="section-title">Saint L.C. Merch Shop</h1>
-          <p style="color:var(--text-muted); font-size:0.86rem;">Official Saint L.C. Studios gear &amp; manga merch strictly from <strong>Greenlit Creators</strong>.</p>
-        </div>
-      </div>
-      <div id="greenlitMerchForm" class="card" style="display:none; margin-bottom:20px; border-color:var(--accent-gold);">
-        <h3 style="color:var(--accent-gold); margin-bottom:10px;">★ Greenlit Creator Merch Listing</h3>
-        <div class="grid-3">
-          <input type="text" id="merchName" placeholder="Item Name (e.g., Noir Relics Hoodie)" />
-          <input type="text" id="merchPrice" placeholder="Price (e.g., $45.00)" />
-          <input type="text" id="merchImg" placeholder="Image URL" />
-        </div>
-        <button class="btn btn-gold" onclick="addMerchItem()">List Merch Item</button>
-      </div>
-      <div id="merchGrid" class="grid-3"></div>
-    </section>
-    <!-- 9. INVEST & SITE FOUNDERS BOARD -->
-    <section id="tab-invest" class="tab-section">
-      <div class="grid-2">
-        <div class="card">
-          <h1 class="section-title" style="margin-bottom:10px;">Early-Stage Studio Backing</h1>
-          <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:14px;">
-            Back Saint L.C. Studios early (minimum <strong>$5</strong>). Every early backer gets their name permanently engraved on the <strong>Site Founders Board</strong>. Funds route directly to the studio wallet for Cash App payout.
-          </p>
-          <input type="text" id="backerName" placeholder="Your Name / Handle to Engrave" />
-          <input type="number" id="backerAmount" min="5" value="5" placeholder="Amount ($5 minimum)" />
-          <button class="btn btn-cashapp" onclick="submitBacking()">Back via Cash App Wallet ($5+)</button>
-        </div>
-        <div class="card" style="border-color:var(--accent-gold);">
-          <h2 class="section-title" style="margin-bottom:12px;">🏛️ Site Founders Board</h2>
-          <div id="foundersBoardList"></div>
-        </div>
-      </div>
-    </section>
-    <!-- 10. CREATOR & STUDIO WALLET -->
-    <section id="tab-wallet" class="tab-section">
-      <div class="card" style="max-width:560px;">
-        <h1 class="section-title" style="margin-bottom:8px;">Creator &amp; Studio Wallet</h1>
-        <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:14px;">Link your Cash App <strong>$Cashtag</strong> for instant paywall &amp; backing withdrawals.</p>
-        <div style="background:#090b10; padding:16px; border-radius:10px; margin-bottom:14px;">
-          <div style="font-size:0.8rem; color:var(--text-muted);">Available Balance</div>
-          <div id="walletBalanceDisplay" style="font-size:1.8rem; font-weight:800; color:#00d632;">$0.00</div>
-        </div>
-        <label>Linked Cash App ($Cashtag)</label>
-        <input type="text" id="cashtagInput" placeholder="$YourCashtag" />
-        <div style="display:flex; gap:10px;">
-          <button class="btn" onclick="saveCashtag()">Save $Cashtag</button>
-          <button class="btn btn-cashapp" onclick="withdrawCashApp()">Withdraw to Cash App</button>
-        </div>
-      </div>
-    </section>
-    <!-- 11. ABOUT & CAST/CREW -->
-    <section id="tab-about" class="tab-section">
-      <div class="card" style="margin-bottom:20px;">
-        <div class="section-header">
-          <h1 class="section-title">About Saint L.C. Studios</h1>
-          <span class="badge-vip">Owner-Verified Credits</span>
-        </div>
-        <p id="aboutStudioBio" style="line-height:1.65; color:#d1d5db;"></p>
-      </div>
-      <div class="card">
-        <h2 class="section-title" style="margin-bottom:14px;">Studio Roster (Founder, Artists &amp; Voice Actors)</h2>
-        <div id="castCrewGrid" class="grid-3"></div>
-      </div>
-    </section>
-    <!-- 12. JOIN THE TEAM & CONTACT -->
-    <section id="tab-contact" class="tab-section">
-      <div class="grid-2">
-        <div class="card">
-          <h2 class="section-title" style="margin-bottom:10px;">🚀 Pitch to Join The Team</h2>
-          <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:12px;">Accepted creators get greenlit into <strong>Originals</strong> and promoted on Saint L.C. YouTube &amp; TikTok.</p>
-          <input type="text" id="pitchCreator" placeholder="Your Name / Handle" />
-          <input type="text" id="pitchTitle" placeholder="Series Pitch Title & Genre" />
-          <textarea id="pitchSummary" rows="3" placeholder="Synopsis, portfolio links, or sample pages..."></textarea>
-          <button class="btn" onclick="sendPitchEmail()">Send Pitch to Louronsaint@gmail.com</button>
-        </div>
-        <div class="card">
-          <h2 class="section-title" style="margin-bottom:10px;">📬 Newsletter &amp; Official Socials</h2>
-          <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:10px;">Get alerts for chapter drops, cover reveals, and anime news.</p>
-          <div style="display:flex; gap:8px; margin-bottom:18px;">
-            <input type="email" id="newsEmail" placeholder="Enter your email..." style="margin:0;" />
-            <button class="btn" onclick="subscribeNewsletter()">Subscribe</button>
-          </div>
-          <p style="margin-bottom:12px;">Direct Email: <a href="mailto:Louronsaint@gmail.com" style="color:var(--accent-glow);">Louronsaint@gmail.com</a></p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a href="https://youtube.com" target="_blank" class="btn btn-outline">▶ Saint L.C. Studios on YouTube</a>
-            <a href="https://tiktok.com" target="_blank" class="btn btn-outline">♪ Saint L.C. Studios on TikTok</a>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- 13. ACCOUNT LOGIN & SIGNUP -->
-    <section id="tab-account" class="tab-section">
-      <div class="grid-2">
-        <div class="card">
-          <h2 class="section-title" style="margin-bottom:12px;">Sign In</h2>
-          <input type="text" id="loginUser" placeholder="Username" />
-          <input type="password" id="loginPass" placeholder="Password" />
-          <div style="display:flex; gap:10px;">
-            <button class="btn" onclick="handleLogin()">Login</button>
-            <button class="btn btn-outline" onclick="handleLogout()">Logout</button>
-          </div>
-        </div>
-        <div class="card">
-          <h2 class="section-title" style="margin-bottom:12px;">Create Account / Redeem Greenlight Code</h2>
-          <input type="text" id="regUser" placeholder="Choose Username" />
-          <input type="password" id="regPass" placeholder="Choose Password" />
-          <input type="text" id="regInvite" placeholder="VIP Greenlight Invite Code (Optional)" />
-          <button class="btn btn-gold" onclick="handleRegister()">Create Account</button>
-        </div>
-      </div>
-    </section>
-    <!-- 14. OWNER MASTER STUDIO CMS (vosscent ONLY) -->
-    <section id="tab-owner" class="tab-section">
-      <div class="card" style="border-color:var(--accent-gold); margin-bottom:20px;">
-        <h1 class="section-title" style="color:var(--accent-gold);">★ Master Studio CMS — Owner Control</h1>
-        <p style="color:var(--text-muted); font-size:0.86rem;">Logged in as <strong>vosscent</strong>. Edit, upload, or update every element across Saint L.C. Studios live.</p>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <h3 style="margin-bottom:10px;">🎨 Live Wallpaper &amp; Logo Updater</h3>
-          <label>Upload Custom Site Wallpaper Image</label>
-          <input type="file" id="cmsWallFile" accept="image/*" onchange="updateWallpaperFile(event)" />
-          <label>Or Paste Wallpaper Image URL</label>
-          <input type="text" id="cmsWallUrl" placeholder="https://..." />
-          <button class="btn" onclick="updateWallpaperUrl()">Apply Live Wallpaper</button>
-          <hr style="border-color:var(--border-subtle); margin:14px 0;" />
-          <label>Upload Saint L.C. Studios Logo File</label>
-          <input type="file" id="cmsLogoFile" accept="image/*" onchange="updateLogoFile(event)" />
-        </div>
-        <div class="card">
-          <h3 style="margin-bottom:10px;">🎟️ Generate VIP Greenlight Invite Codes</h3>
-          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Send these codes to creators you greenlight so they unlock <strong>Originals</strong> &amp; <strong>Merch Shop</strong> access.</p>
-          <button class="btn btn-gold" onclick="generateInviteCode()">Generate New Invite Code</button>
-    renderAll();
-  </script>
-  <!-- Persistent Bottom MP3 Player -->
-  <div class="music-bar">
-    <div class="track-info">
-      <div class="track-dot"></div>
-      <div>
-        <div id="nowPlayingTitle" style="font-size:0.84rem; font-weight:600;">Saint L.C. Radio — Noir Lo-Fi</div>
-        <div style="font-size:0.7rem; color:var(--text-muted);">Saint L.C. Studios</div>
-      </div>
-    </div>
-    <audio id="globalAudioPlayer" controls></audio>
-  </div>
-</body>
-</html>
+        <div class="card" style="background:#090b10; margin-bottom:14px;">
+          <strong style="color:var(--glow); font-size:0.84rem;">🤖 Maow AI Style Comparison:</strong>
