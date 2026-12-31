@@ -1,238 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saint L.C. Studios | Manga & Noir Relics</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link href="https://googleapis.com" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saint L.C. Studios</title>
   <style>
-    :root {
-      --bg-base: #07080b;
-      --bg-surface: rgba(15, 18, 26, 0.9);
-      --border: rgba(255, 255, 255, 0.09);
-      --blue: #1e40af;
-      --glow: #3b82f6;
-      --gold: #d4af37;
-      --crimson: #dc2626;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --wallpaper: radial-gradient(circle at top right, #0f172a, #07080b 65%);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--wallpaper);
-      background-size: cover;
-      background-attachment: fixed;
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 88px;
-    }
-    h1, h2, h3, .brand-font { font-family: 'Cinzel', serif; letter-spacing: 0.04em; }
-
-    header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(7, 8, 11, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 22px;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-    }
-    .brand-wrap { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-    .brand-logo {
-      width: 44px; height: 44px; border-radius: 10px; background: #000;
-      border: 1px solid var(--glow); display: flex; align-items: center; justify-content: center;
-      overflow: hidden; font-family: 'Cinzel', serif; font-weight: 800; color: #fff;
-    }
-    .brand-logo img { width: 100%; height: 100%; object-fit: contain; }
-    .brand-title { font-size: 1.15rem; font-weight: 800; color: #fff; }
-    .brand-sub { font-size: 0.68rem; color: var(--glow); text-transform: uppercase; letter-spacing: 0.14em; }
-
-    nav {
-      display: flex; gap: 6px; overflow-x: auto; padding: 10px 22px;
-      background: rgba(11, 14, 21, 0.96); border-bottom: 1px solid var(--border);
-    }
-    .nav-btn {
-      background: transparent; border: 1px solid transparent; color: var(--muted);
-      padding: 7px 13px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
-      cursor: pointer; white-space: nowrap; transition: 0.18s;
-    }
-    .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.06); }
-    .nav-btn.active { background: var(--blue); color: #fff; border-color: var(--glow); }
-    .nav-btn.owner-tab { border-color: rgba(212, 175, 55, 0.5); color: var(--gold); display: none; }
-    .nav-btn.owner-tab.unlocked { display: inline-block; }
-
-    main { max-width: 1240px; margin: 0 auto; padding: 24px 18px; }
-    .tab-section { display: none; }
-    .tab-section.active { display: block; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 18px; }
-    .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
-    .section-title { font-size: 1.4rem; color: #fff; }
-
-    .badge-vip {
-      background: linear-gradient(135deg, #d4af37, #92400e);
-      color: #000; font-weight: 700; font-size: 0.7rem; padding: 3px 9px; border-radius: 99px;
-    }
-    .btn {
-      background: var(--blue); color: #fff; border: none; padding: 8px 15px; border-radius: 8px;
-      font-size: 0.82rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .btn:hover { background: #2563eb; }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { border-color: var(--glow); }
-    .btn-gold { background: linear-gradient(135deg, #d4af37, #b45309); color: #000; }
-    .btn-amazon { background: #ff9900; color: #111; font-weight: 700; }
-    .btn-cashapp { background: #00d632; color: #000; font-weight: 700; }
-
-    input, select, textarea {
-      width: 100%; background: #090b10; border: 1px solid var(--border);
-      color: #fff; padding: 9px 12px; border-radius: 8px; font-size: 0.86rem; margin-bottom: 10px; font-family: inherit;
-    }
-    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
-
-    .music-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
-      background: rgba(8, 10, 15, 0.97); border-top: 1px solid var(--border);
-      padding: 10px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    }
-    audio { height: 34px; max-width: 400px; width: 100%; }
+    :root { --bg:#07080b; --card:#10141e; --border:#232a3b; --blue:#1d4ed8; --glow:#3b82f6; --gold:#d4af37; --text:#f3f4f6; --muted:#9ca3af; --wall:radial-gradient(circle at top right,#0f172a,#07080b 70%); }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
+    body { background:var(--wall); background-size:cover; background-attachment:fixed; color:var(--text); padding-bottom:84px; }
+    button, a, select, input, .nav-btn, .logo-box { touch-action:manipulation; cursor:pointer; }
+    header { background:rgba(7,8,11,0.95); border-bottom:1px solid var(--border); padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; position:sticky; top:0; z-index:50; }
+    .logo-box { width:42px; height:42px; border-radius:8px; background:#000; border:1px solid var(--glow); display:flex; align-items:center; justify-content:center; font-weight:800; overflow:hidden; }
+    .logo-box img { width:100%; height:100%; object-fit:contain; }
+    nav { display:flex; gap:6px; overflow-x:auto; padding:10px 20px; background:#0b0e15; border-bottom:1px solid var(--border); }
+    .nav-btn { background:transparent; border:1px solid transparent; color:var(--muted); padding:9px 14px; border-radius:7px; font-weight:600; font-size:13px; white-space:nowrap; }
+    .nav-btn.active { background:var(--blue); color:#fff; border-color:var(--glow); }
+    .owner-only { border-color:var(--gold); color:var(--gold); display:none; }
+    .owner-only.show { display:inline-block; }
+    main { max-width:1180px; margin:0 auto; padding:22px 16px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .btn { background:var(--blue); color:#fff; border:none; padding:9px 15px; border-radius:7px; font-weight:600; font-size:13px; text-decoration:none; display:inline-block; }
+    .btn-gold { background:var(--gold); color:#000; }
+    .btn-green { background:#00d632; color:#000; }
+    .btn-orange { background:#ff9900; color:#000; }
+    .btn-out { background:transparent; border:1px solid var(--border); color:var(--text); }
+    input, select, textarea { width:100%; background:#080a0f; border:1px solid var(--border); color:#fff; padding:10px; border-radius:7px; margin:6px 0 12px; font-size:15px; }
+    .badge { background:var(--gold); color:#000; font-size:11px; font-weight:700; padding:2px 8px; border-radius:99px; }
+    .music-bar { position:fixed; bottom:0; left:0; right:0; background:#080a0f; border-top:1px solid var(--border); padding:10px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; z-index:99; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand-wrap" onclick="switchTab('manga')">
-      <div class="brand-logo" id="siteLogoBox">SLC</div>
+    <div id="brandHome" style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+      <div class="logo-box" id="logoBox">SLC</div>
       <div>
-        <div class="brand-title brand-font">SAINT L.C. STUDIOS</div>
-        <div class="brand-sub">Manga • Noir Relics • Original Entertainment</div>
+        <div style="font-weight:800;font-size:17px;letter-spacing:1px;">SAINT L.C. STUDIOS</div>
+        <div style="font-size:11px;color:var(--glow);">MANGA • NOIR RELICS • ORIGINALS</div>
       </div>
     </div>
-    <div style="display:flex; align-items:center; gap:10px;">
-      <span id="userStatusBadge" style="font-size:0.82rem; color:var(--muted);">Guest Reader</span>
-      <button class="btn btn-outline" onclick="switchTab('account')">Account / Login</button>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span id="userBadge" style="font-size:13px;color:var(--muted);">Guest</span>
+      <button class="btn btn-out" id="loginNavBtn">Account / Login</button>
     </div>
   </header>
 
-  <nav id="mainNav">
-    <button class="nav-btn active" data-tab="manga" onclick="switchTab('manga')">Manga / Noir Relics</button>
-    <button class="nav-btn" data-tab="motm" onclick="switchTab('motm')">Manga of the Month</button>
-    <button class="nav-btn" data-tab="upload" onclick="switchTab('upload')">Upload Manga</button>
-    <button class="nav-btn" data-tab="maow" onclick="switchTab('maow')">Maow AI &amp; Debates</button>
-    <button class="nav-btn" data-tab="news" onclick="switchTab('news')">Japan/US News &amp; Trivia</button>
-    <button class="nav-btn" data-tab="community" onclick="switchTab('community')">Chat, DMs &amp; Board</button>
-    <button class="nav-btn" data-tab="music" onclick="switchTab('music')">MP3 Studio</button>
-    <button class="nav-btn" data-tab="merch" onclick="switchTab('merch')">Merch Shop</button>
-    <button class="nav-btn" data-tab="invest" onclick="switchTab('invest')">Invest &amp; Founders</button>
-    <button class="nav-btn" data-tab="wallet" onclick="switchTab('wallet')">Creator Wallet</button>
-    <button class="nav-btn" data-tab="about" onclick="switchTab('about')">About &amp; Cast/Crew</button>
-    <button class="nav-btn" data-tab="contact" onclick="switchTab('contact')">Join Team &amp; Contact</button>
-    <button class="nav-btn owner-tab" id="ownerNavBtn" data-tab="owner" onclick="switchTab('owner')">★ Studio CMS (Owner)</button>
+  <nav id="navBar">
+    <button class="nav-btn active" data-t="manga">Manga / Noir Relics</button>
+    <button class="nav-btn" data-t="motm">Manga of the Month</button>
+    <button class="nav-btn" data-t="upload">Upload Manga</button>
+    <button class="nav-btn" data-t="maow">Maow AI &amp; Debates</button>
+    <button class="nav-btn" data-t="news">Japan/US News &amp; Trivia</button>
+    <button class="nav-btn" data-t="chat">Chat, DMs &amp; Board</button>
+    <button class="nav-btn" data-t="music">MP3 Studio</button>
+    <button class="nav-btn" data-t="merch">Merch Shop</button>
+    <button class="nav-btn" data-t="invest">Invest &amp; Founders</button>
+    <button class="nav-btn" data-t="wallet">Creator Wallet</button>
+    <button class="nav-btn" data-t="about">About &amp; Cast/Crew</button>
+    <button class="nav-btn" data-t="contact">Join Team &amp; Contact</button>
+    <button class="nav-btn owner-only" id="ownerBtn" data-t="owner">★ Studio CMS (Owner)</button>
   </nav>
 
-  <main>
-    <!-- 1. MANGA / NOIR RELICS -->
-    <section id="tab-manga" class="tab-section active">
-      <div class="section-header">
-        <div>
-          <h1 class="section-title">Manga / Noir Relics</h1>
-          <p style="color:var(--muted); font-size:0.86rem;">Official Saint L.C. Originals &amp; Independent Community Relics</p>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn" onclick="filterCatalog('ALL')">All Series</button>
-          <button class="btn btn-outline" onclick="filterCatalog('ORIGINAL')">Saint L.C. Originals</button>
-          <button class="btn btn-outline" onclick="filterCatalog('INDIE')">Indie Tab</button>
-          <select id="genreFilterSelect" onchange="renderCatalog()" style="width:auto; margin:0;">
-            <option value="ALL">All Genres</option>
-            <option value="Seinen">Seinen</option>
-            <option value="Horror">Horror</option>
-            <option value="Dark Fantasy">Dark Fantasy</option>
-            <option value="Cyber-Noir">Cyber-Noir</option>
-            <option value="Action">Action</option>
-          </select>
-        </div>
-      </div>
+  <main id="appRoot"></main>
 
-      <div class="card" style="margin-bottom:20px; border-color:rgba(59,130,246,0.35);">
-        <div class="section-header" style="margin-bottom:10px;">
-          <h3 style="font-size:1rem;">🏆 Rotating Studio Leaderboard — <span id="leaderboardPeriod" style="color:var(--glow);">Weekly Top</span></h3>
-          <button class="btn btn-outline" style="padding:5px 10px; font-size:0.75rem;" onclick="rotateLeaderboard()">Rotate Ranking</button>
-        </div>
-        <div id="leaderboardList" class="grid-3"></div>
-      </div>
+  <div class="music-bar">
+    <div style="font-size:13px;font-weight:600;" id="nowPlaying">🎧 Saint L.C. Radio — Noir Lo-Fi</div>
+    <audio id="audioPlayer" controls style="height:32px;max-width:360px;width:100%;"></audio>
+  </div>
 
-      <div id="mangaCatalogGrid" class="grid-3"></div>
+  <script>
+    const defaultData = {
+      users: { vosscent: { pass: "Mike74342$", role: "OWNER", greenlit: true } },
+      inviteCodes: ["SLC-VIP-2026", "NOIR-GREENLIT-01"],
+      wall: "", logo: "",
+      bio: "Saint L.C. Studios is an independent manga, anime, and dark entertainment powerhouse dedicated to unfiltered storytelling, creator ownership, and high-impact original worlds.",
+      crew: [
+        { name: "Michael (Louron Saint)", role: "Founder / Gensakusha & Showrunner" },
+        { name: "Saint L.C. Art Team", role: "Lead Manga Illustrators & Character Designers" },
+        { name: "Saint L.C. Voice Cast", role: "Official English Dub & Motion Comic VAs" }
+      ],
+      manga: [
+        {
+          id: 1, title: "MorKira", type: "ORIGINAL", genre: "Dark Fantasy", schedule: "Bi-Monthly",
+          paywall: "Free", collab: "Closed / Solo Team", votes: 980, amazon: "https://amazon.com",
+          cover: "https://unsplash.com",
+          desc: "From the West Village, MorKira awakens her blue-fire form against demons and samurai.",
+          ai: "Combines the supernatural swordplay of Bleach with the gritty urban soul of Yu Yu Hakusho.",
+          pages: [
+            "https://unsplash.com",
+            "https://unsplash.com"
+          ]
+        },
+        {
+          id: 2, title: "White Hayven", type: "ORIGINAL", genre: "Seinen", schedule: "Monthly",
+          paywall: "Free", collab: "Open for Artists / VAs", votes: 845, amazon: "https://amazon.com",
+          cover: "https://unsplash.com",
+          desc: "A sprawling multi-season unfiltered seinen saga steeped in deep world lore.",
+          ai: "Shares DNA with Berserk and Monster—slow-burn psychological tension with uncompromising stakes.",
+          pages: ["https://unsplash.com"]
+        },
+        {
+          id: 3, title: "Pandora Camera", type: "INDIE", genre: "Horror", schedule: "Weekly",
+          paywall: "$1.99 Unlock", collab: "Open for Artists / VAs", votes: 720, amazon: "https://amazon.com",
+          cover: "https://unsplash.com",
+          desc: "A tight, high-tension horror thriller where every lens captures more than light.",
+          ai: "Echoes Junji Ito's claustrophobic dread mixed with modern digital-era paranoia.",
+          pages: ["https://unsplash.com"]
+        }
+      ],
+      motmId: 1,
+      founders: [{ name: "Saint L.C. Founding Vault", amount: "$50.00" }],
+      wallet: 50.00,
+      cashtag: "$SaintLCStudios",
+      merch: [
+        { name: "Saint L.C. Noir Emblem Hoodie", price: "$55.00", creator: "Saint L.C. Studios", img: "https://unsplash.com" },
+        { name: "MorKira Blue Fire Collector Print", price: "$25.00", creator: "vosscent (Greenlit)", img: "https://unsplash.com" }
+      ],
+      chat: [{ user: "vosscent", text: "Welcome to Saint L.C. Studios! Drop your favorite series below." }],
+      dms: [{ from: "vosscent", to: "vosscent", text: "Owner inbox active." }],
+      board: [{ title: "Studio Launch", user: "vosscent", body: "Originals & Indie uploads are officially live!" }]
+    };
 
-      <div id="readerPanel" class="card" style="display:none; margin-top:22px; border-color:var(--glow);">
-        <div class="section-header">
-          <div>
-            <span id="readerBadge" class="badge-vip">ORIGINAL</span>
-            <h2 id="readerTitle" style="margin-top:6px;">Series Title</h2>
-            <p id="readerMeta" style="color:var(--muted); font-size:0.84rem;"></p>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a id="readerAmazonBtn" href="#" target="_blank" class="btn btn-amazon">Buy Print on Amazon</a>
-            <button class="btn btn-outline" onclick="setReadMode('vertical')">Vertical Scroll</button>
-            <button class="btn btn-outline" onclick="setReadMode('page')">Page View</button>
-            <button class="btn btn-outline" id="dirToggleBtn" onclick="toggleReadDir()">Direction: Right-to-Left (Manga)</button>
-            <button class="btn btn-outline" onclick="closeReader()">Close Reader</button>
-          </div>
-        </div>
-        <div class="card" style="background:#090b10; margin-bottom:14px;">
-          <strong style="color:var(--glow); font-size:0.84rem;">🤖 Maow AI Style Comparison:</strong>
-(function enableUniversalDeviceControls() {
-  const style = document.createElement("style");
-  style.textContent = `
-    button, a, select, input, .nav-btn, .logo-box {
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: rgba(59, 130, 246, 0.3);
-      cursor: pointer;
-    }
-    @media (max-width: 768px) {
-      .nav-btn { padding: 11px 15px !important; font-size: 14px !important; }
-      .btn { padding: 11px 16px !important; font-size: 14px !important; min-height: 42px; }
-      input, select, textarea { font-size: 16px !important; padding: 11px !important; }
-    }
-  `;
-  document.head.appendChild(style);
+    let state = JSON.parse(localStorage.getItem("slc_v5")) || defaultData;
+    let user = JSON.parse(localStorage.getItem("slc_u5")) || null;
+    let catFilter = "ALL", genreFilter = "ALL", lbIdx = 0, readMode = "vertical", readRTL = true, activeId = null, tracks = [];
+    const lbModes = ["Weekly Top", "Daily Rising", "All-Time Legends"];
 
-  let touchStartX = 0;
-  let touchStartY = 0;
+    function save() { localStorage.setItem("slc_v5", JSON.stringify(state)); }
 
-  document.addEventListener("touchstart", (e) => {
-    const t = e.touches.item(0);
-    if (!t) return;
-    touchStartX = t.clientX;
-    touchStartY = t.clientY;
-  }, { passive: true });
-
-  document.addEventListener("touchend", (e) => {
-    const t = e.changedTouches.item(0);
-    if (!t) return;
-    const dx = t.clientX - touchStartX;
-    const dy = t.clientY - touchStartY;
-
-    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {
-      const btn = e.target.closest("button, .nav-btn");
-      if (btn && typeof btn.onclick === "function") {
-        e.preventDefault();
-        btn.click();
+    function el(tag, attrs = {}, children = []) {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "style") node.style.cssText = v;
+        else if (k === "class") node.className = v;
+        else if (k.startsWith("on")) node.addEventListener(k.slice(2).toLowerCase(), v);
+        else node[k] = v;
       }
-      return;
+      for (const c of children) {
+        if (typeof c === "string") node.appendChild(document.createTextNode(c));
+        else if (c) node.appendChild(c);
+      }
+      return node;
     }
 
-    if (activeId && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) {
-      readRTL = dx > 0;
-      go("manga");
-    }
-  }, { passive: false });
+    function syncHeader() {
+      if (state.wall) document.documentElement.style.setProperty("--wall", state.wall);
+      const logoBox = document.getElementById("logoBox");
+      logoBox.innerHTML = "";
+      if (state.logo) logoBox.appendChild(el("img", { src: state.logo }));
+      else logoBox.textContent = "SLC";
 
-  document.addEventListener("keydown", (e) => {
-    if (!activeId) return;
-    if (e.key === "ArrowRight") { readRTL = false; go("manga"); }
-    if (e.key === "ArrowLeft") { readRTL = true; go("manga"); }
-    if (e.key === "Escape") { activeId = null; go("manga"); }
-  });
-})();
+      const badge = document.getElementById("userBadge");
+      const ownerBtn = document.getElementById("ownerBtn");
+      badge.innerHTML = "";
+      if (user && state.users[user]) {
+        const u = state.users[user];
+        badge.appendChild(document.createTextNode(user + " "));
+        if (u.role === "OWNER") badge.appendChild(el("span", { class: "badge" }, ["OWNER"]));
+        else if (u.greenlit) badge.appendChild(el("span", { class: "badge" }, ["GREENLIT"]));
+        ownerBtn.classList.toggle("show", u.role === "OWNER");
+      } else {
+        badge.textContent = "Guest";
+        ownerBtn.classList.remove("show");
+      }
+    }
+
+    function go(tab) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.t === tab));
