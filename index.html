@@ -182,3 +182,57 @@
         </div>
         <div class="card" style="background:#090b10; margin-bottom:14px;">
           <strong style="color:var(--glow); font-size:0.84rem;">🤖 Maow AI Style Comparison:</strong>
+(function enableUniversalDeviceControls() {
+  const style = document.createElement("style");
+  style.textContent = `
+    button, a, select, input, .nav-btn, .logo-box {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(59, 130, 246, 0.3);
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .nav-btn { padding: 11px 15px !important; font-size: 14px !important; }
+      .btn { padding: 11px 16px !important; font-size: 14px !important; min-height: 42px; }
+      input, select, textarea { font-size: 16px !important; padding: 11px !important; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  document.addEventListener("touchstart", (e) => {
+    const t = e.touches.item(0);
+    if (!t) return;
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+  }, { passive: true });
+
+  document.addEventListener("touchend", (e) => {
+    const t = e.changedTouches.item(0);
+    if (!t) return;
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+      const btn = e.target.closest("button, .nav-btn");
+      if (btn && typeof btn.onclick === "function") {
+        e.preventDefault();
+        btn.click();
+      }
+      return;
+    }
+
+    if (activeId && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) {
+      readRTL = dx > 0;
+      go("manga");
+    }
+  }, { passive: false });
+
+  document.addEventListener("keydown", (e) => {
+    if (!activeId) return;
+    if (e.key === "ArrowRight") { readRTL = false; go("manga"); }
+    if (e.key === "ArrowLeft") { readRTL = true; go("manga"); }
+    if (e.key === "Escape") { activeId = null; go("manga"); }
+  });
+})();
